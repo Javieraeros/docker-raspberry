@@ -10,8 +10,7 @@ services:
     volumes:
       - "$OLLAMA:/root/.ollama"
     devices:
-      - /dev/dri/card0
-      - /dev/dri/renderD128
+      - /dev/dri
       - /dev/kfd
     group_add:
       - video

@@ -5,15 +5,16 @@ services:
     image: docker.io/miniflux/miniflux:latest
     hostname: miniflux
     depends_on:
-      - db
+      - db_miniflux
     environment:
-      - DATABASE_URL=postgres://${DB_USERNAME}:${DB_PASSWORD}@db/${DB_NAME}?sslmode=disable  
+      - DATABASE_URL=postgres://${DB_USERNAME}:${DB_PASSWORD}@db_miniflux/${DB_NAME}?sslmode=disable  
       - RUN_MIGRATIONS=1
 #      - CREATE_ADMIN=1
 #      - ADMIN_USERNAME=$ADMIN_USERNAME
 #      - ADMIN_PASSWORD=$ADMIN_PASSWORD
       - BASE_URL=https://$HOST
       - DEBUG=1
+      - TRUSTED_REVERSE_PROXY_NETWORKS=10.0.19.0/24
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
@@ -27,9 +28,9 @@ services:
       placement:
         constraints:
           - node.role != manager
-  db:
+  db_miniflux:
     image: postgres:latest
-    hostname: db
+    hostname: db_miniflux
     user:  1000:1000
     environment:
       - POSTGRES_USER=$DB_USERNAME

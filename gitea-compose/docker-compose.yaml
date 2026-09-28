@@ -2,7 +2,7 @@ version: '3.3'
 
 services:
   gitea:
-    image: docker.gitea.com/gitea:1.23.8-rootless
+    image: gitea/gitea:latest-rootless
     hostname: gitea
     volumes:
       - $DATA:/var/lib/gitea
