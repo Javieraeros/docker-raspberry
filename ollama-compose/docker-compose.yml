@@ -7,6 +7,7 @@ services:
       - TZ=Europe/Madrid
       - OLLAMA_DEBUG=1
       - OLLAMA_VULKAN=1
+      - OLLAMA_IGPU_ENABLE=1
     volumes:
       - "$OLLAMA:/root/.ollama"
     devices:
