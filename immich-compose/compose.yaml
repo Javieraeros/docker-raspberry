@@ -27,19 +27,19 @@ services:
         - "traefik.http.routers.immich.tls.certresolver=letsEncrypt"
         - "traefik.http.services.traefik-immich.loadbalancer.server.port=2283"
 
-  machine-learning:
-    hostname: machine_learning
-    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
-    volumes:
-      - ${MODEL_LOCATION}:/cache
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
-    env_file:
-      - .env
-    deploy:
-      placement:
-        constraints:
-          - node.hostname == $MACHINE
+#  machine-learning:
+#    hostname: machine_learning
+#    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
+#    volumes:
+#      - ${MODEL_LOCATION}:/cache
+#      - /etc/localtime:/etc/localtime:ro
+#      - /etc/timezone:/etc/timezone:ro
+#    env_file:
+#      - .env
+#    deploy:
+#      placement:
+#        constraints:
+#          - node.hostname == $MACHINE
   redis:
     hostname: immich_redis
     image: docker.io/valkey/valkey:9@sha256:4963247afc4cd33c7d3b2d2816b9f7f8eeebab148d29056c2ca4d7cbc966f2d9

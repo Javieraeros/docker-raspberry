@@ -1,7 +1,7 @@
 version: '3.2'
 
 services:
-  tandoor_web:
+  web:
     image: vabene1111/recipes:latest
     hostname: tandoor
 #    user: 1000:1000
@@ -11,7 +11,7 @@ services:
     env_file:
       - ./.env
     depends_on:
-      - tandoor_db
+      - db
     deploy:
       labels:
         - "traefik.enable=true"
@@ -19,20 +19,14 @@ services:
         - "traefik.http.routers.tandoor.entrypoints=websecure"
         - "traefik.http.routers.tandoor.tls.certresolver=letsEncrypt"
         - "traefik.http.services.tandoor.loadbalancer.server.port=$PORT"
-      placement:
-        constraints:
-          - node.role != manager
-  tandoor_db:
+  db:
     image: postgres:16-alpine
     hostname: tandoor_db 
+#    user: 1000:1000
     volumes:
       - $POSTGRES_DATA:/var/lib/postgresql/data
     env_file:
       - ./.env
-    deploy:
-      placement:
-        constraints:
-          - node.role != manager
 
 networks:
   default:
