@@ -3,6 +3,9 @@ services:
     image: ollama/ollama:latest
     container_name: ollama
     restart: unless-stopped
+    ports:
+      - 11434:11434
+      - 32768:32768
     environment:
       - TZ=Europe/Madrid
       - OLLAMA_DEBUG=1

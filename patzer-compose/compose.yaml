@@ -1,0 +1,38 @@
+version: '3.2'
+
+services:
+  patzer:
+    image: sikamikaniko123/patzer:latest
+    hostname: patzer
+    user: 1000:1000
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      - $DATA:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      - NODE_ENV=production
+      - ENGINE_BACKEND=local
+      # Behind a reverse proxy: the public address, and Secure cookies for HTTPS.
+      - PUBLIC_BASE_URL=$HOST
+      - COOKIE_SECURE=false
+    deploy:
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.patzer.rule=Host(`${HOST}`)"
+        - "traefik.http.routers.patzer.entrypoints=websecure"
+        - "traefik.http.routers.patzer.tls.certresolver=letsEncrypt"
+        - "traefik.http.services.patzer.loadbalancer.server.port=$PORT"
+      placement:
+        constraints:
+          - node.role == manager
+
+
+networks:
+  default:
+    external:
+      name: traefik_default
