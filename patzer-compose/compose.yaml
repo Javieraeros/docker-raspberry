@@ -9,6 +9,7 @@ services:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
       - $DATA:/app/data
+      - $STOCKFISH:/app/stockfish
     logging:
       driver: json-file
       options:
@@ -20,6 +21,7 @@ services:
       # Behind a reverse proxy: the public address, and Secure cookies for HTTPS.
       - PUBLIC_BASE_URL=$HOST
       - COOKIE_SECURE=false
+      - STOCKFISH_PATH:/app/stockfish
     deploy:
       labels:
         - "traefik.enable=true"
