@@ -3,7 +3,7 @@ version: '3.2'
 services:
   immich-server:
     hostname: immich_server
-    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    image: ghcr.io/immich-app/immich-server:release
     user: 1000:1000
     env_file:
       - .env
